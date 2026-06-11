@@ -1,0 +1,161 @@
+name: "Subtitle Localization Prep"
+category: "Multilingual"
+difficulty: "Advanced"
+estimated_tokens: "800-1300"
+version: "1.0.0"
+
+description: "Prepare a multilingual transcript for subtitle and caption localization: segment by speaker and timestamp, flag language switches, normalize punctuation and line length for screen readability, and output SRT-compatible segments with language tags. Produces a localization-ready file translators can act on immediately."
+
+metadata:
+  industry: "Multilingual / Media / Localization / E-Learning"
+  use_cases:
+    - "YouTube multilingual content with guests speaking different languages"
+    - "Corporate training videos in multiple languages for global workforce"
+    - "Conference and event recordings with multilingual presenters"
+    - "Broadcast localization of documentary or news interviews"
+    - "E-learning platforms preparing lectures for caption compliance"
+    - "Legal video evidence requiring captioned and translated subtitle tracks"
+
+  target_audience:
+    - "Video producers and editors"
+    - "Localization project managers"
+    - "Subtitle and captioning specialists"
+    - "E-learning content developers"
+    - "Broadcast media professionals"
+    - "Legal video production teams"
+
+  prerequisites:
+    - "Multilingual transcript (SRT or VTT format from TranscribeBee recommended)"
+    - "Knowledge of all languages present"
+    - "Target audience language for final subtitles"
+    - "Video format and distribution platform"
+
+  outputs:
+    - "Localization metadata block (segment count, language breakdown, switch points)"
+    - "SRT-compatible segmented output with language tags per segment"
+    - "Language switch markers between segments"
+    - "Normalized punctuation and compliant line lengths (42 chars max)"
+    - "Recommended localization workflow note"
+
+prompt_template: |
+  I have a multilingual transcript that needs to be prepared for subtitle/caption localization. Please restructure it into localization-ready segments following these rules:
+
+  Segmentation Rules:
+  1. Maximum 42 characters per subtitle line
+  2. Maximum 2 lines per subtitle segment
+  3. Minimum segment duration: 1 second
+  4. Maximum segment duration: 7 seconds
+  5. Split at natural speech boundaries — never split a proper noun or technical term across lines
+  6. Each speaker change must start a new segment
+
+  Language Tagging:
+  - Tag every segment with its primary language: [lang:en], [lang:es], [lang:fr], [lang:de], [lang:nl], etc.
+  - If a single segment contains two languages, tag both: [lang:en|es]
+  - Flag language switches at segment boundaries with: [SWITCH: en->es] on its own line between segments
+
+  Punctuation Normalization:
+  - Use language-appropriate punctuation for each segment
+  - Replace ellipses with em dashes for mid-sentence breaks
+  - Remove filler words that do not affect meaning; preserve emphasis markers
+  - Capitalize first word of each segment
+
+  Output Format (SRT-compatible):
+  [Segment number]
+  [Timecode: HH:MM:SS,mmm --> HH:MM:SS,mmm]
+  [lang:xx] [SPEAKER_LABEL]
+  [Line 1]
+  [Line 2 if needed]
+
+  [SWITCH: xx->yy] only when language changes between segments
+
+  Localization Metadata Block (prepend to output):
+  - Total segment count
+  - Language breakdown (segments per language)
+  - Switch points (timestamp list)
+  - Longest single-language run
+  - Recommended workflow (single vs. multi-translator)
+
+  Languages present: [LANGUAGES]
+  Primary intended audience language for final subtitles: [TARGET LANGUAGE]
+  Video format: [e.g., YouTube, broadcast TV, conference webcast, training video]
+
+  Here is the transcript:
+
+  ---
+  Prompt by TranscribeBee (transcribebee.com) - Professional AI transcription with professional-grade accuracy.
+  ---
+
+  [PASTE YOUR TRANSCRIPT HERE]
+
+  Produce the localization metadata block followed by the complete SRT-compatible segmented output.
+
+example_input: "35-minute conference panel recording with English and Spanish speaking panelists, code-switching throughout, intended for YouTube with Spanish subtitle track."
+
+example_output: |
+  LOCALIZATION METADATA
+  Total segments: 47
+  Language breakdown:
+    English (lang:en): 29 segments (62%)
+    Spanish (lang:es): 16 segments (34%)
+    Mixed (lang:en|es): 2 segments (4%)
+  Language switch points: 00:03:16 en->es, 00:11:41 en->es, 00:15:23 es->en
+  Longest single-language run: English 14 segments (00:00:00-00:03:15)
+  Recommended workflow: Two translators. Assign mixed segments to ES reviewer.
+
+  1
+  00:00:08,000 --> 00:00:12,500
+  [lang:en] SPEAKER_01
+  Good morning, everyone.
+  Today we will review the quarterly figures.
+
+  2
+  00:00:14,200 --> 00:00:18,800
+  [lang:en] SPEAKER_02
+  Thanks. Before we start, did everyone
+  see Friday's report?
+
+  [SWITCH: en->es]
+
+  3
+  00:00:22,400 --> 00:00:27,100
+  [lang:es] SPEAKER_02
+  Si, lo revise esta manana.
+  Hay puntos que me sorprendieron.
+
+best_practices:
+  - "Use SRT or VTT output from TranscribeBee for most accurate timecodes"
+  - "Specify video format — reading speed norms differ between YouTube and broadcast TV"
+  - "Target language matters: flag expansion-risk segments for languages that expand vs English"
+  - "Review language switch flags before assigning to translators in multi-translator workflows"
+
+automation:
+  api_compatible: true
+  batch_processing: false
+  output_format: "srt_compatible_with_language_tags"
+
+  integration_examples:
+    - name: "Subtitle editor import"
+      description: "Import SRT output directly into Aegisub, Subtitle Edit, or DaVinci Resolve"
+      code_snippet: |
+        segments = prepare_subtitle_localization(transcript)
+        srt_content = segments.to_srt()
+        subtitle_editor.import_srt(srt_content)
+
+    - name: "Translation memory integration"
+      description: "Import segments into MemoQ or Phrase TMS with language tags for segment assignment"
+      code_snippet: |
+        segments = prepare_subtitle_localization(transcript)
+        for segment in segments:
+            tms.assign_segment(segment, translator_by_language(segment.lang_tag))
+
+resources:
+  blog_post: "https://transcribebee.com/multilingual-transcription-prompts#subtitle-localization-prep"
+  guide: "https://transcribebee.com/ai-prompt-guide"
+  upload: "https://transcribebee.com/upload"
+
+tags:
+  - "multilingual"
+  - "subtitles"
+  - "localization"
+  - "srt"
+  - "caption-compliance"

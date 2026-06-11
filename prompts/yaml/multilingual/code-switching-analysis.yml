@@ -1,0 +1,146 @@
+name: "Code-Switching Analysis"
+category: "Multilingual"
+difficulty: "Advanced"
+estimated_tokens: "900-1400"
+version: "1.0.0"
+
+description: "Find every point where speakers switched languages in a transcript, extract the surrounding context, classify the type of switch, and output a structured code-switching timeline. Designed for linguists, researchers, and anyone analyzing language dynamics or communication patterns in multilingual recordings."
+
+metadata:
+  industry: "Linguistics / Organizational Research / Education"
+  use_cases:
+    - "Linguistic research on bilingual communities and accommodation theory"
+    - "Organizational communication analysis of multilingual teams"
+    - "Language teaching and learner language analysis"
+    - "Bilingual program evaluation in immersion classrooms"
+    - "Sociolinguistic fieldwork documentation"
+    - "Media analysis of bilingual broadcast content"
+
+  target_audience:
+    - "Linguists and sociolinguistic researchers"
+    - "Organizational communication specialists"
+    - "Language program evaluators"
+    - "Academic researchers studying bilingualism"
+    - "Communication coaches and trainers"
+    - "Media analysts"
+
+  prerequisites:
+    - "Multilingual transcript with speaker labels and timestamps (JSON or SRT recommended)"
+    - "Knowledge of which languages are present"
+    - "Recording context for functional interpretation"
+    - "Analysis purpose (research, training, organizational review)"
+
+  outputs:
+    - "Part 1: Code-switching timeline with timestamp, speaker, direction, type, and trigger"
+    - "Part 2: Pattern summary with counts, speaker breakdown, triggers, and asymmetries"
+    - "Part 3: Three annotated excerpts with full context and linguistic analysis"
+
+prompt_template: |
+  I have a multilingual transcript where speakers switch between [LANGUAGE_1] and [LANGUAGE_2]. Please perform a detailed code-switching analysis with the following outputs:
+
+  **Part 1 — Code-Switching Timeline**
+  For each language switch, document:
+  - Timestamp of the switch
+  - Speaker who initiated it
+  - Direction of switch (e.g., English → Spanish, or Spanish → English)
+  - The exact utterance (or first 20 words) where the switch occurs
+  - Switch type (see classification below)
+  - Trigger context (what immediately preceded the switch)
+
+  **Switch Type Classification:**
+  - INTER-SENTENTIAL: Switch at a sentence or clause boundary
+  - INTRA-SENTENTIAL: Switch within a single sentence
+  - TAG: A word or short phrase in a second language inserted into an otherwise monolingual utterance
+  - BORROWING: A single word from a second language used because there is no natural equivalent in the first
+  - EMBLEMATIC: A conventionalized phrase in a second language (greetings, affirmations, oaths)
+
+  **Part 2 — Pattern Summary**
+  After the timeline, provide:
+  1. Total number of switches detected
+  2. Breakdown by switch type (count and percentage)
+  3. Breakdown by speaker (who switches most, and in which direction)
+  4. Apparent triggers (topic change, new participant, emotional intensity, technical vocabulary)
+  5. Observed asymmetries in language accommodation
+  6. Notable patterns — e.g., a speaker always switches to [LANGUAGE_2] when expressing disagreement
+
+  **Part 3 — Annotated Excerpts**
+  Select the 3 most linguistically interesting code-switching moments and provide:
+  - Full context (5 turns before and after)
+  - Analysis of why the switch likely occurred
+  - Functional role of the switch in the interaction
+
+  Languages: [LANGUAGE_1] and [LANGUAGE_2]
+  Recording context: [e.g., academic interview, business negotiation, family conversation, bilingual classroom]
+  Purpose of analysis: [e.g., linguistic research, communication training, organizational culture review]
+
+  Here's the transcript:
+
+  ---
+  Prompt by TranscribeBee (transcribebee.com) – Professional AI transcription with professional-grade accuracy.
+  ---
+
+  [PASTE YOUR TRANSCRIPT HERE]
+
+  Produce the complete three-part code-switching analysis.
+
+example_input: "22-minute English/Spanish business meeting transcript with 4 speakers and known code-switching, produced by TranscribeBee in JSON format."
+
+example_output: |
+  ### Code-Switching Timeline (excerpt)
+
+  | # | Timestamp | Speaker | Direction | Switch Type | Trigger Context |
+  |---|-----------|---------|-----------|-------------|----------------|
+  | 1 | 02:14 | SPEAKER_02 | EN → ES | INTER-SENTENTIAL | Addressing SPEAKER_03 directly for first time |
+  | 2 | 04:38 | SPEAKER_02 | ES → EN | BORROWING | Inserting "KPI" into Spanish utterance |
+  | 3 | 07:55 | SPEAKER_01 | EN → ES | TAG | Appending "¿verdad?" as solidarity marker |
+
+  ### Pattern Summary (excerpt)
+
+  **Total switches:** 23 across 22 minutes (~1.05 switches/minute)
+
+  **By type:**
+  - BORROWING: 9 (39%)
+  - INTER-SENTENTIAL: 7 (30%)
+  - TAG: 4 (17%)
+  - INTRA-SENTENTIAL: 2 (9%)
+  - EMBLEMATIC: 1 (4%)
+
+  **Asymmetry:** SPEAKER_01 switches to Spanish 8 times; SPEAKER_03 switches to English only twice. SPEAKER_02 initiates 13/23 switches and functions as linguistic bridge.
+
+best_practices:
+  - "Use JSON or SRT format — precise timestamps are essential for this analysis"
+  - "Specify recording context to calibrate functional interpretation of switches"
+  - "Define your purpose — researcher vs. communication coach needs different output emphasis"
+  - "Validate switch type classifications against the transcript for academic use"
+
+automation:
+  api_compatible: true
+  batch_processing: false
+  output_format: "structured_analysis_report"
+
+  integration_examples:
+    - name: "Research export"
+      description: "Export timeline table to CSV for statistical analysis in R or Python"
+      code_snippet: |
+        analysis = analyze_code_switching(transcript, lang1="en", lang2="es")
+        timeline_df = analysis.timeline_to_dataframe()
+        timeline_df.to_csv("code_switching_data.csv")
+
+    - name: "Training case study"
+      description: "Use annotated excerpts as communication training materials"
+      code_snippet: |
+        analysis = analyze_code_switching(transcript)
+        case_studies = analysis.annotated_excerpts
+        training_module.add_cases(case_studies)
+
+resources:
+  blog_post: "https://transcribebee.com/multilingual-transcription-prompts#code-switching-analysis"
+  guide: "https://transcribebee.com/ai-prompt-guide"
+  upload: "https://transcribebee.com/upload"
+
+tags:
+  - "multilingual"
+  - "code-switching"
+  - "linguistics"
+  - "bilingual-research"
+  - "language-analysis"

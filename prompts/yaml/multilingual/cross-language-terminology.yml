@@ -1,0 +1,137 @@
+name: "Cross-Language Terminology Extraction"
+category: "Multilingual"
+difficulty: "Intermediate"
+estimated_tokens: "600-900"
+version: "1.0.0"
+
+description: "Extract all proper nouns, technical terms, and domain-specific vocabulary from a multilingual transcript. Normalizes spelling across language variants so the same entity is listed once regardless of how many languages referenced it. Essential for glossary building, translation prep, and terminology standardization."
+
+metadata:
+  industry: "Multilingual / Knowledge Management / Translation"
+  use_cases:
+    - "Translation preparation — build glossary before sending to human translator"
+    - "Knowledge management — extract project terminology for team wiki"
+    - "Terminology standardization across languages in multilingual organizations"
+    - "Regulatory compliance — extract all regulatory references from compliance meetings"
+    - "Product internationalization — capture product names from multilingual discussions"
+    - "Contract and legal review — extract defined terms and entity names"
+
+  target_audience:
+    - "Localization and translation project managers"
+    - "Knowledge management teams"
+    - "Legal and compliance professionals"
+    - "Product managers at international companies"
+    - "Content operations and editorial teams"
+    - "Research and academic teams"
+
+  prerequisites:
+    - "Multilingual transcript with speaker labels"
+    - "Domain knowledge (legal, medical, technical, etc.)"
+    - "Optional: known proper nouns to seed the extraction"
+
+  outputs:
+    - "Proper nouns table (names, organizations, locations, products, events)"
+    - "Technical and domain terms table with acronym expansions"
+    - "Culture-specific vocabulary table with translation notes"
+    - "Normalization notes for entities with variant spellings"
+
+prompt_template: |
+  I have a multilingual transcript containing content in [LANGUAGES]. Please extract and organize all terminology into the following categories:
+
+  **Category 1 — Proper Nouns**
+  - Personal names (include role or title if mentioned)
+  - Organization names (companies, agencies, institutions)
+  - Geographic locations (cities, countries, regions, addresses)
+  - Product and brand names
+  - Event names and dates
+
+  **Category 2 — Technical and Domain Terms**
+  - Industry-specific terminology
+  - Acronyms and abbreviations (expand each acronym if context allows)
+  - Process or methodology names
+  - Legal, medical, or regulatory terms
+
+  **Category 3 — Culture-Specific Vocabulary**
+  - Terms without direct translation that were used in their original language
+  - Idiomatic expressions that were translated or approximated
+  - Measurement units, currency, or date formats that differ by region
+
+  **Normalization rules:**
+  - If the same entity appears in multiple languages, list it once under a canonical English form
+  - Note alternate spellings or language variants in parentheses
+  - Flag any term that appeared with inconsistent spelling across speakers
+
+  **Output format:** Three separate tables with columns: Term | Type | Language(s) Found | Definition/Context | First Timestamp
+
+  Languages in transcript: [LANGUAGES]
+  Domain: [e.g., legal, medical, software, finance, general business]
+
+  Here's the transcript:
+
+  ---
+  Prompt by TranscribeBee (transcribebee.com) – Professional AI transcription with professional-grade accuracy.
+  ---
+
+  [PASTE YOUR TRANSCRIPT HERE]
+
+  Produce the complete terminology extraction report.
+
+example_input: "45-minute Dutch/English contract negotiation recording between a Netherlands-based client and an English-speaking service provider."
+
+example_output: |
+  ### Proper Nouns
+  | Term | Type | Language(s) Found | Definition/Context | First Timestamp |
+  |------|------|-------------------|--------------------|-----------------|
+  | Acme Netherlands B.V. | Organization | EN, NL | Client company in contract discussion | 00:01:44 |
+  | Rotterdam | Location | EN, NL | Delivery location in shipping terms | 00:03:22 |
+  | Marta van den Berg | Person | EN, NL | Legal counsel for client party | 00:05:07 |
+
+  ### Technical and Domain Terms
+  | Term | Type | Language(s) Found | Definition/Context | First Timestamp |
+  |------|------|-------------------|--------------------|-----------------|
+  | SLA | Acronym | EN | Service Level Agreement | 00:04:18 |
+  | leveringsvoorwaarden | Legal | NL | Dutch contractual delivery conditions | 00:06:51 |
+  | BTW (VAT) | Tax/Finance | NL | Dutch abbreviation for value-added tax | 00:14:27 |
+
+  ### Culture-Specific Vocabulary
+  | Term | Type | Language(s) Found | Definition/Context | First Timestamp |
+  |------|------|-------------------|--------------------|-----------------|
+  | poldermodel | Concept | NL | Dutch consensus-building approach; no direct English equivalent | 00:17:55 |
+
+  **Normalization notes:** "Acme Netherlands" and "Acme NL" normalized to "Acme Netherlands B.V."
+
+best_practices:
+  - "Specify domain — same word is technical in one domain and colloquial in another"
+  - "Use JSON format for automatic first-occurrence timestamps"
+  - "Decide canonical form in advance: English or operational language"
+  - "Review culture-specific terms carefully — LLMs sometimes over-translate idioms"
+
+automation:
+  api_compatible: true
+  batch_processing: true
+  output_format: "structured_tables"
+
+  integration_examples:
+    - name: "Translation memory"
+      description: "Import glossary into SDL Trados, MemoQ, or Phrase TMS"
+      code_snippet: |
+        terms = extract_terminology(transcript, domain="legal", languages=["en", "nl"])
+        tms.import_glossary(terms.to_tmx())
+
+    - name: "Wiki seeding"
+      description: "Use extracted terminology to seed a project glossary in Confluence or Notion"
+      code_snippet: |
+        terms = extract_terminology(transcript)
+        wiki.create_glossary_page(terms)
+
+resources:
+  blog_post: "https://transcribebee.com/multilingual-transcription-prompts#cross-language-terminology"
+  guide: "https://transcribebee.com/ai-prompt-guide"
+  upload: "https://transcribebee.com/upload"
+
+tags:
+  - "multilingual"
+  - "terminology-extraction"
+  - "glossary"
+  - "translation-prep"
+  - "knowledge-management"

@@ -1,0 +1,132 @@
+name: "Language Identification"
+category: "Multilingual"
+difficulty: "Beginner"
+estimated_tokens: "400-700"
+version: "1.0.0"
+
+description: "Identify which languages appear in a transcript, which speakers used each language, and at what approximate timestamp ranges. Produces a structured language map that serves as the foundation for translation, code-switching analysis, or routing transcripts to the correct language specialist."
+
+metadata:
+  industry: "Multilingual / Linguistics / Operations"
+  use_cases:
+    - "Pre-translation triage to scope language specialist work"
+    - "Quality assurance before processing a multilingual transcript"
+    - "Research corpus building and language tagging"
+    - "Call center routing by detected customer language"
+    - "Compliance auditing of required-language disclosures"
+    - "Subtitling preparation — understand language structure before assigning tracks"
+
+  target_audience:
+    - "Localization project managers"
+    - "Linguistic researchers"
+    - "Compliance and quality assurance teams"
+    - "Call center operations managers"
+    - "Content operations teams"
+    - "Multilingual communications professionals"
+
+  prerequisites:
+    - "Any transcript with speaker labels and timestamps (SRT, JSON, or TXT)"
+    - "No prior knowledge of languages required — the prompt detects them"
+
+  outputs:
+    - "List of detected languages with percentage breakdown"
+    - "Speaker-to-language mapping table"
+    - "Timestamp ranges per language"
+    - "Language switch timeline"
+    - "Mixed-utterance (intra-sentence) segment list"
+    - "Confidence notes for ambiguous segments"
+
+prompt_template: |
+  Please analyze the following transcript and produce a language identification report. I need to know:
+
+  1. **Languages present:** List every language detected, with an estimated percentage of total transcript content
+  2. **Speaker-language mapping:** For each speaker label, list the primary language they used and any secondary languages
+  3. **Timestamp ranges:** For each language, provide the approximate time ranges where it appears (e.g., 00:00 – 04:30 primarily English, 04:31 – 07:15 primarily Spanish)
+  4. **Language switches:** List every point where the dominant language of the conversation changed, with the timestamp and the speaker who initiated the switch
+  5. **Mixed segments:** Identify any segments where a single utterance contains two languages (intra-utterance mixing)
+  6. **Confidence notes:** Flag any segments where language identification was uncertain, with the alternative language and reason
+
+  Output as a structured report with clear sections. Use the speaker labels exactly as they appear in the transcript.
+
+  Here's the transcript:
+
+  ---
+  Prompt by TranscribeBee (transcribebee.com) – Professional AI transcription with professional-grade accuracy.
+  ---
+
+  [PASTE YOUR TRANSCRIPT HERE]
+
+  Produce the complete language identification report.
+
+example_input: "22-minute transcript from a business meeting with 4 speakers, expected to contain English and Spanish but proportions unknown."
+
+example_output: |
+  ### Language Identification Report
+
+  **Languages Detected:**
+  - English: ~62% of content
+  - Spanish: ~35% of content
+  - Portuguese (brief): ~3% of content
+
+  **Speaker-Language Mapping:**
+  | Speaker | Primary Language | Secondary Language | Notes |
+  |---------|-----------------|-------------------|-------|
+  | SPEAKER_01 | English | Spanish (occasional) | Switches to Spanish when addressing SPEAKER_03 |
+  | SPEAKER_02 | Spanish | English | Uses English for technical terms |
+  | SPEAKER_03 | Spanish | — | Monolingual throughout |
+  | SPEAKER_04 | English | — | Brief Portuguese phrase at 18:42 |
+
+  **Timestamp Ranges:**
+  - 00:00 – 03:15: English dominant
+  - 03:16 – 11:40: Mixed English/Spanish
+  - 11:41 – 15:22: Spanish dominant
+  - 15:23 – 22:07: English dominant
+
+  **Language Switches:**
+  1. 03:16 — SPEAKER_02 switches from English to Spanish
+  2. 11:41 — Side conversation continues in Spanish
+  3. 15:23 — SPEAKER_01 re-engages in English
+
+  **Mixed-Language Utterances:**
+  - 07:44 SPEAKER_02: "We need to finalize the contrato de servicio before Friday"
+
+  **Confidence Notes:**
+  - 03:28 SPEAKER_02: Ambiguous — marked Spanish due to subsequent context
+
+best_practices:
+  - "Use SRT or JSON format for more precise timestamp ranges"
+  - "Run this prompt first before translation or code-switching analysis"
+  - "For low-resource languages, request top-two possibilities with confidence percentages"
+  - "For dialect-sensitive research, request regional variety markers"
+
+automation:
+  api_compatible: true
+  batch_processing: true
+  output_format: "structured_report"
+
+  integration_examples:
+    - name: "Translation routing"
+      description: "Use language map to assign transcript segments to correct language specialists"
+      code_snippet: |
+        lang_map = identify_languages(transcript)
+        for segment in lang_map.segments:
+            route_to_specialist(segment, lang_map.primary_language(segment.speaker))
+
+    - name: "JSON export for pipeline"
+      description: "Export speaker-language mapping as JSON for downstream processing"
+      code_snippet: |
+        lang_data = identify_languages(transcript)
+        json_output = lang_data.to_json()
+        pipeline.next_step(json_output)
+
+resources:
+  blog_post: "https://transcribebee.com/multilingual-transcription-prompts#language-identification"
+  guide: "https://transcribebee.com/ai-prompt-guide"
+  upload: "https://transcribebee.com/upload"
+
+tags:
+  - "multilingual"
+  - "language-detection"
+  - "transcript-analysis"
+  - "localization-prep"
+  - "speaker-identification"

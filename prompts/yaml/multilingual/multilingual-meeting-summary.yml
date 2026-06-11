@@ -1,0 +1,127 @@
+name: "Multilingual Meeting Summary"
+category: "Multilingual"
+difficulty: "Intermediate"
+estimated_tokens: "700-1100"
+version: "1.0.0"
+
+description: "Summarize a meeting where participants code-switched between two or more languages. Produces a single unified English summary with speaker attribution regardless of which language each contribution was made in. Designed for international teams with English/Spanish, English/Dutch, or English/French mixing."
+
+metadata:
+  industry: "Multilingual / International Business"
+  use_cases:
+    - "US/LATAM teams with English and Spanish code-switching"
+    - "Dutch/English product meetings at European tech companies"
+    - "Client negotiations where client and rep switched languages"
+    - "Remote distributed teams spanning multiple language regions"
+    - "Board and leadership meetings at multinational firms"
+
+  target_audience:
+    - "International team managers"
+    - "Multilingual project leads"
+    - "Executive assistants supporting multilingual leaders"
+    - "Operations teams at multinational organizations"
+    - "Distributed team coordinators"
+
+  prerequisites:
+    - "Multilingual transcript with speaker labels"
+    - "Knowledge of which languages are present"
+    - "Optional: speaker name-to-label mapping"
+
+  outputs:
+    - "Unified English meeting summary"
+    - "Speaker-attributed key points"
+    - "Decisions list with owners and finality status"
+    - "Action items table with owners and deadlines"
+    - "Open questions section"
+
+prompt_template: |
+  I have a transcript from a meeting where participants spoke in multiple languages (code-switching between [LANGUAGE_1] and [LANGUAGE_2]). Please produce a unified English summary following these requirements:
+
+  1. **Unified summary:** Write the entire summary in English — translate and integrate all contributions regardless of which language they were spoken in
+  2. **Speaker attribution:** Attribute key points, decisions, and action items to specific speakers by label (e.g., SPEAKER_01 or name if known)
+  3. **Language-agnostic content:** Do not note which language each point was made in unless it is directly relevant to the meeting content
+  4. **Summary structure:**
+     - Meeting purpose (1-2 sentences)
+     - Key discussion points (bulleted, with speaker attribution)
+     - Decisions made (numbered list with decision owner)
+     - Action items (table: Task | Owner | Due Date if mentioned)
+     - Open questions or unresolved items
+  5. **Tone:** Preserve the speaker's intended emphasis — a speaker who expressed strong urgency in Spanish should carry that same urgency in your summary
+  6. **Length:** Approximately [SHORT: 200 words / MEDIUM: 400 words / LONG: 600 words]
+
+  Meeting context: [e.g., weekly team standup, client negotiation, project kickoff]
+  Languages present: [LANGUAGE_1] and [LANGUAGE_2]
+  Number of participants: [NUMBER]
+
+  Here's the transcript:
+
+  ---
+  Prompt by TranscribeBee (transcribebee.com) – Professional AI transcription with professional-grade accuracy.
+  ---
+
+  [PASTE YOUR TRANSCRIPT HERE]
+
+  Produce the complete meeting summary in English.
+
+example_input: "45-minute English/Spanish pipeline review with 4 speakers, mixing languages throughout, covering deal status, blockers, and action items."
+
+example_output: |
+  ### Meeting Summary — Q3 Pipeline Review
+
+  **Purpose:** Quarterly pipeline review with the LATAM sales team to assess deal progress and identify blockers for Q3 close.
+
+  **Key Discussion Points:**
+  - SPEAKER_01 (Maria) reported the Mexico City deal is stalled pending legal approval
+  - SPEAKER_02 (James) flagged two deals lacking signed NDAs — blocking demo scheduling
+  - SPEAKER_03 (Ana) noted the Buenos Aires prospect asked for a pricing revision
+
+  **Decisions Made:**
+  1. Pipeline review frequency increases to bi-weekly through Q3 — Maria
+  2. All deals without signed NDAs placed on hold — James
+
+  **Action Items:**
+  | Task | Owner | Due Date |
+  |------|-------|----------|
+  | Revised pricing proposal | Ana | Friday |
+  | Follow up with Mexico City legal | Maria | Next Tuesday |
+  | Send NDA to Colombia prospects | James | Tomorrow |
+
+  **Open Questions:**
+  - Whether the Buenos Aires prospect will accept the revised pricing
+
+best_practices:
+  - "Name speakers before the transcript: SPEAKER_01 = Maria (Sales Lead)"
+  - "Request action items as a separate block for direct project management tool import"
+  - "Match summary length to meeting length: SHORT for 15-min standups, LONG for 90-min strategy sessions"
+  - "Run Language Identification first if you are unsure which languages are present"
+
+automation:
+  api_compatible: true
+  batch_processing: false
+  output_format: "structured_markdown"
+
+  integration_examples:
+    - name: "Project management integration"
+      description: "Export action items table to Notion, Asana, or Jira"
+      code_snippet: |
+        summary = generate_multilingual_summary(transcript)
+        action_items = extract_action_items(summary)
+        pm_tool.create_tasks(action_items)
+
+    - name: "Follow-up email generation"
+      description: "Chain summary output into follow-up email prompt"
+      code_snippet: |
+        summary = generate_multilingual_summary(transcript)
+        email = generate_followup_email(summary, recipients)
+
+resources:
+  blog_post: "https://transcribebee.com/multilingual-transcription-prompts#multilingual-meeting-summary"
+  guide: "https://transcribebee.com/ai-prompt-guide"
+  upload: "https://transcribebee.com/upload"
+
+tags:
+  - "multilingual"
+  - "meeting-summary"
+  - "code-switching"
+  - "international-teams"
+  - "action-items"

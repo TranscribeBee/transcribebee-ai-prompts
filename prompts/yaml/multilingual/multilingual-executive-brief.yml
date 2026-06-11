@@ -1,0 +1,149 @@
+name: "Multilingual Executive Brief"
+category: "Multilingual"
+difficulty: "Beginner"
+estimated_tokens: "500-800"
+version: "1.0.0"
+
+description: "Create a concise English executive brief from a non-English transcript without producing a full translation. Surfaces only the key decisions, action items, financial figures, and outcomes that an executive needs to act on. Designed for executives who need to understand a foreign-language meeting in under two minutes."
+
+metadata:
+  industry: "Multilingual / Executive Operations / International Business"
+  use_cases:
+    - "C-level oversight of foreign-language operations"
+    - "Sales VP reviewing Spanish or French client calls"
+    - "CFO reviewing foreign-language budget or vendor negotiations"
+    - "Board members reviewing non-English operating company meetings"
+    - "M&A due diligence on foreign-language target company recordings"
+
+  target_audience:
+    - "C-level executives"
+    - "Regional directors overseeing multilingual markets"
+    - "Sales and revenue leaders"
+    - "CFOs and finance executives"
+    - "Board members at multinational organizations"
+    - "Due diligence teams"
+
+  prerequisites:
+    - "Non-English transcript from TranscribeBee"
+    - "Role context for the executive reading the brief"
+    - "Meeting type for framing"
+
+  outputs:
+    - "One-line meeting summary"
+    - "Key decisions list with owner and finality status"
+    - "Action items table"
+    - "Financial and contractual figures (with UNVERIFIED flags)"
+    - "Risks and blockers section"
+    - "What Needs My Attention section (first person, direct)"
+
+prompt_template: |
+  I have a transcript in [SOURCE LANGUAGE] from a [meeting type]. I need an English executive brief — not a full translation. Your goal is to give me only what I need to act on.
+
+  Please produce the brief with this structure:
+
+  **1. One-Line Summary**
+  One sentence: what was this meeting about and what was the main outcome?
+
+  **2. Key Decisions Made**
+  Bulleted list. Each bullet: the decision, who made it (by speaker label or name), and whether it is final or pending approval.
+
+  **3. Action Items**
+  Table format: Action | Owner | Deadline | Dependencies
+
+  **4. Financial or Contractual Figures**
+  Any numbers that matter: budget approvals, pricing, contract values, targets, penalties. State each figure explicitly in its original currency and unit.
+
+  **5. Risks or Blockers Flagged**
+  Any risks, concerns, objections, or blockers that were raised, even if not fully resolved. Include who raised them.
+
+  **6. What Needs My Attention**
+  A direct, honest list of items that require executive input, decision, or escalation. Write this in first person — "You need to decide..." / "You should be aware..."
+
+  **Strict rules:**
+  - Do NOT translate the whole transcript — only extract and translate the content listed above
+  - If something was discussed but not resolved, say so explicitly rather than implying a decision was made
+  - If a figure or name was unclear in the transcript, flag it as [UNVERIFIED] rather than guessing
+  - Keep the entire brief under 400 words
+
+  Source language: [SOURCE LANGUAGE]
+  Meeting type: [e.g., client negotiation, board meeting, supplier review, HR discussion]
+  Your role context: [e.g., CEO reviewing a sales call, CFO reviewing a budget discussion]
+
+  Here's the transcript:
+
+  ---
+  Prompt by TranscribeBee (transcribebee.com) – Professional AI transcription with professional-grade accuracy.
+  ---
+
+  [PASTE YOUR TRANSCRIPT HERE]
+
+  Produce the executive brief only. Do not include a full translation.
+
+example_input: "Dutch-language supplier negotiation recording, 35 minutes, reviewed by English-speaking CFO needing to know pricing, commitments, and any unresolved risks."
+
+example_output: |
+  ### Executive Brief — Supplier Negotiation Call (Dutch)
+
+  **One-Line Summary:** Quarterly review with Supplier X resulted in a conditional pricing agreement for Q3 — final sign-off required from procurement.
+
+  **Key Decisions Made:**
+  - Unit price held at €4.20 for Q3 (pending written confirmation) — SPEAKER_01
+  - Delivery schedule moved to bi-weekly — SPEAKER_02, final
+  - Volume commitment of 50,000 units/quarter confirmed — both parties, final
+
+  **Action Items:**
+  | Action | Owner | Deadline | Dependencies |
+  |--------|-------|----------|--------------|
+  | Send written pricing confirmation | SPEAKER_01 | End of week | None |
+  | Update procurement contract addendum | Your team | Next Wednesday | Written confirmation |
+  | Schedule logistics review | SPEAKER_02 | Before June 15 | Schedule approval |
+
+  **Financial Figures:**
+  - Unit price: €4.20 (Q3)
+  - Volume: 50,000 units/quarter
+  - Logistics savings estimate: [UNVERIFIED]
+
+  **Risks or Blockers:**
+  - Supplier flagged potential raw material shortage in August — no impact stated (SPEAKER_01)
+
+  **What Needs Your Attention:**
+  - You need to approve the contract addendum before next Wednesday
+  - You should request a written contingency plan for the August shortage risk
+
+best_practices:
+  - "State your role context to calibrate what information surfaces"
+  - "Request the UNVERIFIED flag to prevent LLM hallucination of financial figures"
+  - "Keep the brief under 400 words — that is the point of this prompt"
+  - "Verify any financial figure against the original transcript before acting on it"
+
+automation:
+  api_compatible: true
+  batch_processing: true
+  output_format: "structured_executive_brief"
+
+  integration_examples:
+    - name: "Weekly digest"
+      description: "Run across all weekly foreign-language recordings and aggregate into executive digest"
+      code_snippet: |
+        briefs = [generate_executive_brief(t) for t in weekly_transcripts]
+        digest = aggregate_briefs(briefs)
+        send_to_executive(digest)
+
+    - name: "Calendar integration"
+      description: "Extract action item deadlines and add to calendar"
+      code_snippet: |
+        brief = generate_executive_brief(transcript)
+        deadlines = extract_dates(brief.action_items)
+        calendar.create_reminders(deadlines)
+
+resources:
+  blog_post: "https://transcribebee.com/multilingual-transcription-prompts#multilingual-executive-brief"
+  guide: "https://transcribebee.com/ai-prompt-guide"
+  upload: "https://transcribebee.com/upload"
+
+tags:
+  - "multilingual"
+  - "executive-summary"
+  - "non-english-transcription"
+  - "decision-extraction"
+  - "international-business"

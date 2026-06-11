@@ -1,0 +1,131 @@
+name: "Multilingual Transcript Cleanup"
+category: "Multilingual"
+difficulty: "Intermediate"
+estimated_tokens: "700-1100"
+version: "1.0.0"
+
+description: "Fix AI transcription errors specific to non-English audio: missed accents, homophone confusions in the source language, proper noun misspellings, and language-boundary artifacts. Produces a corrected transcript with a full Corrections Log for audit purposes."
+
+metadata:
+  industry: "Multilingual / Legal / Medical / Academic"
+  use_cases:
+    - "Legal transcripts where Spanish or French proper names were phonetically mangled"
+    - "Medical recordings — restoring clinical terminology in non-English healthcare transcripts"
+    - "Academic research — cleaning interview transcripts in lower-resource languages"
+    - "Multilingual customer support — fixing contact center transcripts with English/Spanish code-switching"
+    - "Media and journalism — cleaning foreign-language interview transcripts before translation"
+    - "Conference proceedings — correcting non-English presentations before archiving"
+
+  target_audience:
+    - "Legal transcriptionists and paralegals"
+    - "Medical records and documentation teams"
+    - "Academic researchers"
+    - "Contact center quality assurance teams"
+    - "Media production and editorial teams"
+    - "Localization and translation professionals"
+
+  prerequisites:
+    - "AI-generated transcript (TranscribeBee output) in source language"
+    - "Knowledge of the source language(s)"
+    - "Domain context for homophone disambiguation"
+    - "Optional: list of known proper nouns to aid correction"
+
+  outputs:
+    - "Corrected transcript with preserved structure (speaker labels, timestamps)"
+    - "Corrections Log: timestamp, original, correction, and correction type for every change"
+    - "INFERRED and LOW CONFIDENCE flags for uncertain corrections"
+
+prompt_template: |
+  I have an AI-generated transcript in [LANGUAGE(S)] that contains common errors from speech-to-text processing of non-English audio. Please clean up the transcript using language-aware correction.
+
+  **Apply these corrections:**
+
+  1. **Accent and diacritic restoration**
+     Replace incorrectly stripped accents and diacritics. Examples: "senor" → "señor", "francais" → "français", "Munchen" → "München"
+
+  2. **Homophone disambiguation**
+     Resolve homophones using context. In Spanish: "haya/halla/aya", "vaya/valla", "hay/ahí/ay". In French: "ou/où", "a/à", "son/sont". In German: "das/dass", "seit/seid". Flag each correction with [CORRECTED: original → correction].
+
+  3. **Proper noun correction**
+     Fix names of people, companies, places, and products that the ASR engine phonetically approximated. Flag uncertain corrections with [INFERRED: best guess].
+
+  4. **Language-boundary artifacts**
+     At language switch points, correct words garbled by the ASR engine applying the wrong language's acoustic model. Flag with [BOUNDARY FIX: original → correction].
+
+  5. **Technical term standardization**
+     Restore correct capitalization and spelling of technical terms, product names, legal references, and standards transcribed phonetically (e.g., "gee dee pee are" → "GDPR").
+
+  6. **Do not change:**
+     - Speaker labels
+     - Timestamps
+     - Intentional informal speech or dialect features
+     - Content or meaning — only fix transcription errors, not speaking style
+
+  **Output format:**
+  Return the corrected transcript with the same structure as the input. Append a Corrections Log at the end listing every change: [Timestamp] | [Original] | [Correction] | [Correction Type].
+
+  Language(s): [LANGUAGE(S)]
+  Domain: [e.g., legal, medical, academic, business]
+  Known speaker names or organizations: [list any you know]
+
+  Here's the transcript:
+
+  ---
+  Prompt by TranscribeBee (transcribebee.com) – Professional AI transcription with professional-grade accuracy.
+  ---
+
+  [PASTE YOUR TRANSCRIPT HERE]
+
+  Return the corrected transcript followed by the Corrections Log.
+
+example_input: "Spanish-language legal deposition transcript with multiple proper name misspellings, dropped accent marks, and one GDPR reference phonetically transcribed."
+
+example_output: |
+  **Corrected excerpt:**
+  [SPEAKER_02] [00:04:33] We need to review the cláusulas de rescisión [CORRECTED: clausulas de rescision → cláusulas de rescisión] before the meeting with señor [CORRECTED: senor → señor] Martínez [CORRECTED: Martinez → Martínez].
+
+  **Corrections Log:**
+  | Timestamp | Original | Correction | Type |
+  |-----------|----------|------------|------|
+  | 00:04:33 | clausulas de rescision | cláusulas de rescisión | Diacritic restoration |
+  | 00:04:33 | senor | señor | Diacritic restoration |
+  | 00:04:33 | Martinez | Martínez | Proper noun correction |
+  | 00:04:41 | gee dee pee are | GDPR | Technical term standardization |
+  | 00:04:41 | contra to | contrato | Boundary fix |
+
+best_practices:
+  - "Provide known proper nouns before the transcript to reduce inferred corrections"
+  - "The Corrections Log is not optional — it creates an audit trail for human reviewers"
+  - "Run cleanup before translation — source quality directly affects translation quality"
+  - "Domain context matters for homophone disambiguation"
+
+automation:
+  api_compatible: true
+  batch_processing: true
+  output_format: "corrected_transcript_with_audit_log"
+
+  integration_examples:
+    - name: "Pre-translation pipeline"
+      description: "Chain cleanup as step 1 before translation"
+      code_snippet: |
+        cleaned = cleanup_transcript(transcript, language="es", domain="legal")
+        translated = translate_transcript(cleaned, target_lang="en")
+
+    - name: "Human review routing"
+      description: "Route INFERRED and LOW CONFIDENCE flags to human reviewer"
+      code_snippet: |
+        result = cleanup_transcript(transcript)
+        flagged = result.extract_flags(["INFERRED", "LOW CONFIDENCE"])
+        send_to_reviewer(flagged)
+
+resources:
+  blog_post: "https://transcribebee.com/multilingual-transcription-prompts#multilingual-transcript-cleanup"
+  guide: "https://transcribebee.com/ai-prompt-guide"
+  upload: "https://transcribebee.com/upload"
+
+tags:
+  - "multilingual"
+  - "transcript-cleanup"
+  - "non-english-transcription"
+  - "transcription-accuracy"
+  - "language-quality"

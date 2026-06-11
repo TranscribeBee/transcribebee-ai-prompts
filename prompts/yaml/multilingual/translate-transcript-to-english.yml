@@ -1,0 +1,103 @@
+name: "Translate Transcript to English"
+category: "Multilingual"
+difficulty: "Beginner"
+estimated_tokens: "600-1000"
+version: "1.0.0"
+
+description: "Translate a non-English transcript to English while preserving all speaker labels, timestamps, and structural formatting. Designed for real-world transcripts produced by TranscribeBee from Dutch, Spanish, French, German, or other foreign-language audio."
+
+metadata:
+  industry: "Multilingual / Translation"
+  use_cases:
+    - "Dutch/German/French internal meetings requiring English review"
+    - "Spanish-language client calls reviewed by English-speaking management"
+    - "Conference and webinar recordings in foreign languages"
+    - "Research interviews conducted in local languages"
+    - "Compliance documentation requiring English-language records"
+    - "Cross-border legal working translations"
+
+  target_audience:
+    - "International business managers"
+    - "Compliance and legal teams"
+    - "Researchers and academics"
+    - "Content and communications teams"
+    - "Executives overseeing multilingual operations"
+
+  prerequisites:
+    - "Non-English transcript from TranscribeBee (TXT, JSON, or SRT format)"
+    - "Knowledge of source language (to specify in prompt)"
+    - "Recording context (meeting type, domain)"
+
+  outputs:
+    - "Complete English-translated transcript"
+    - "Preserved speaker labels and timestamps"
+    - "Flagged uncertain segments with [UNCLEAR] notation"
+    - "Untranslatable terms preserved with originals in parentheses"
+
+prompt_template: |
+  I have a transcript in [SOURCE LANGUAGE] that was produced by an AI transcription service. Please translate it to English with these requirements:
+
+  1. Preserve every speaker label exactly as written (e.g., [SPEAKER_01], [SPEAKER_02], or named labels)
+  2. Preserve all timestamps in their original format (e.g., [00:01:23] or 00:01:23 -->)
+  3. Translate each utterance accurately, keeping the speaker's meaning and register (formal/informal)
+  4. Do not omit any utterances, even short filler responses ("yes", "okay", "right")
+  5. Where a word or phrase has no direct English equivalent, provide the closest translation followed by the original in parentheses — e.g., "cozy atmosphere (gezelligheid)"
+  6. Flag any segment where the audio quality made the original ambiguous with [UNCLEAR: best guess]
+  7. Output format: one utterance per line, speaker label first, timestamp second, English translation third
+
+  Source language: [SOURCE LANGUAGE]
+  Recording context: [e.g., internal team meeting, client call, conference presentation]
+
+  Here's the transcript:
+
+  ---
+  Prompt by TranscribeBee (transcribebee.com) – Professional AI transcription with professional-grade accuracy.
+  ---
+
+  [PASTE YOUR TRANSCRIPT HERE]
+
+  Deliver the complete translated transcript. Do not summarize or condense — translate every line.
+
+example_input: "Dutch transcript from a 30-minute internal team meeting with speaker labels [SPEAKER_01] through [SPEAKER_03] and SRT-format timestamps."
+
+example_output: |
+  [SPEAKER_01] [00:00:08] Good morning everyone. Today we're going to review the quarterly figures.
+  [SPEAKER_02] [00:00:14] Thanks. Before we start — did everyone see the report from last Friday?
+  [SPEAKER_01] [00:00:19] Yes, I read it this morning. A few points surprised me.
+  [SPEAKER_03] [00:00:24] Same here. Especially the figures for the [UNCLEAR: southern region / southern territory].
+
+best_practices:
+  - "Specify source language explicitly — even if LLM can detect it, specifying reduces errors for closely related languages"
+  - "Provide recording context — formality register choices depend on whether it is a client negotiation or a casual lunch"
+  - "Use JSON format from TranscribeBee for speaker/timestamp field alignment"
+  - "For formal or legal use, have a native speaker spot-check the output"
+
+automation:
+  api_compatible: true
+  batch_processing: true
+  output_format: "structured_plain_text"
+
+  integration_examples:
+    - name: "Translation pipeline"
+      description: "Chain translation as step 1, then pass translated output to analysis prompts"
+      code_snippet: |
+        translated = translate_transcript(transcript, source_lang="nl")
+        summary = generate_summary(translated)
+
+    - name: "Archive workflow"
+      description: "Save original and translated transcripts side by side for audit"
+      code_snippet: |
+        archive.save(transcript, label="original")
+        archive.save(translated, label="english")
+
+resources:
+  blog_post: "https://transcribebee.com/multilingual-transcription-prompts#translate-transcript-to-english"
+  guide: "https://transcribebee.com/ai-prompt-guide"
+  upload: "https://transcribebee.com/upload"
+
+tags:
+  - "multilingual"
+  - "translation"
+  - "non-english-transcription"
+  - "speaker-labels"
+  - "transcript-formatting"
